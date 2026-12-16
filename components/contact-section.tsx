@@ -50,10 +50,24 @@ export function ContactSection() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setIsSubmitting(true)
-    
-    // Simulate form submission
-    await new Promise(resolve => setTimeout(resolve, 1000))
-    
+
+    const serviceLabel =
+      e.currentTarget.querySelector<HTMLSelectElement>("select")?.selectedOptions[0]?.textContent?.trim() || "सेवा नहीं चुनी"
+    const message = [
+      "नमस्कार, मुझे ज्योतिष परामर्श चाहिए",
+      "",
+      `नाम: ${formData.name}`,
+      `फोन: ${formData.phone}`,
+      `सेवा: ${serviceLabel}`,
+      formData.message ? `संदेश: ${formData.message}` : "",
+    ].filter(Boolean).join("\n")
+
+    window.open(
+      `https://wa.me/918958892468?text=${encodeURIComponent(message)}`,
+      "_blank",
+      "noopener,noreferrer",
+    )
+
     setIsSubmitting(false)
     setSubmitted(true)
     setFormData({ name: "", phone: "", service: "", message: "" })

@@ -1,18 +1,6 @@
 import type { Metadata, Viewport } from 'next'
-import { Cormorant_Garamond, Inter } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
-
-const cormorant = Cormorant_Garamond({ 
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-serif"
-});
-
-const inter = Inter({ 
-  subsets: ["latin"],
-  variable: "--font-sans"
-});
 
 export const metadata: Metadata = {
   title: 'आचार्य आकाश शास्त्री - वैदिक ज्योतिष विशेषज्ञ | कुंडली, वास्तु, करियर परामर्श',
@@ -48,7 +36,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="hi" className={`${cormorant.variable} ${inter.variable} bg-background`}>
+    <html lang="hi" className="bg-background">
       <body className="font-sans antialiased">
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
