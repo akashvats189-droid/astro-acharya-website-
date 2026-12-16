@@ -73,10 +73,12 @@ export function HeroSection() {
 
               {/* Floating Zodiac Signs */}
               {["मेष", "वृष", "मिथुन", "कर्क", "सिंह", "कन्या", "तुला", "वृश्चिक", "धनु", "मकर", "कुंभ", "मीन"].map((sign, i) => {
-                const angle = (i * 30 - 90) * (Math.PI / 180)
-                const radius = 140
-                const x = Math.cos(angle) * radius
-                const y = Math.sin(angle) * radius
+                const x = [
+                  0, 70, 121.24, 140, 121.24, 70, 0, -70, -121.24, -140, -121.24, -70,
+                ][i]
+                const y = [
+                  -140, -121.24, -70, 0, 70, 121.24, 140, 121.24, 70, 0, -70, -121.24,
+                ][i]
                 return (
                   <div
                     key={sign}
