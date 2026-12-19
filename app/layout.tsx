@@ -3,9 +3,9 @@ import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'आचार्य आकाश शास्त्री - वैदिक ज्योतिष विशेषज्ञ | कुंडली, वास्तु, करियर परामर्श',
-  description: 'आचार्य आकाश शास्त्री - 10+ वर्षों के अनुभव के साथ वैदिक ज्योतिष विशेषज्ञ। कुंडली विश्लेषण, कुंडली मिलान, वास्तु परामर्श, करियर मार्गदर्शन और पूजा अनुष्ठान के लिए संपर्क करें।',
-  keywords: 'ज्योतिष, वैदिक ज्योतिष, कुंडली, राशिफल, जन्म पत्रिका, कुंडली मिलान, वास्तु, करियर, आचार्य आकाश शास्त्री',
+  title: 'Pocket Rhythm — Your Little Beat Studio',
+  description: 'Make a beat that is yours with Pocket Rhythm, a playful browser-based drum machine.',
+  keywords: 'drum machine, beat maker, sequencer, music',
   generator: 'v0.app',
   icons: {
     icon: [
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#faf9f7',
+  themeColor: '#f5f2eb',
 }
 
 export default function RootLayout({
@@ -36,7 +36,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="hi" className="bg-background">
+    <html lang="en" className="bg-background">
       <body className="font-sans antialiased">
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
